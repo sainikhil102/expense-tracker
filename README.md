@@ -1,5 +1,6 @@
 # Expense Tracker
 
+![Dashboard](screenshots/dashboard.png)
 A full stack app to track income and spending, with a dark 3D-style dashboard.
 
 ## Features
