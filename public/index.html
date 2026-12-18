@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expense Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="auth" class="card narrow" hidden>
+    <h1>Expense Tracker</h1>
+    <p class="muted">Know where your money goes.</p>
+    <form id="authForm">
+      <input id="name" placeholder="Name" aria-label="Name" hidden>
+      <input id="email" type="email" placeholder="Email" aria-label="Email" required>
+      <input id="password" type="password" placeholder="Password (6+ characters)" aria-label="Password" required minlength="6">
+      <button id="authBtn">Log in</button>
+    </form>
+    <p class="error" id="authError" role="alert"></p>
+    <button id="toggle" class="link">New here? Create an account</button>
+  </section>
+
+  <section id="app" hidden>
+    <header>
+      <h1>Hi, <span id="user"></span></h1>
+      <div class="actions">
+        <input id="month" type="month" aria-label="Month">
+        <button id="logout" class="ghost">Log out</button>
+      </div>
+    </header>
+
+    <div class="summary">
+      <article class="stat balance"><span>Total Balance</span><strong id="balance"></strong></article>
+      <article class="stat income"><span>Income</span><strong id="income"></strong></article>
+      <article class="stat spent"><span>Expenses</span><strong id="total"></strong></article>
+    </div>
+
+    <div class="columns">
+      <div class="card">
+        <h2 id="formTitle">Add Transaction</h2>
+        <form id="expenseForm">
+          <select id="type" aria-label="Type">
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+          <input id="title" placeholder="Description" aria-label="Description" maxlength="80" required>
+          <input id="amount" type="number" step="0.01" min="0.01" placeholder="Amount (₹)" aria-label="Amount" required>
+          <select id="category" aria-label="Category"></select>
+          <input id="date" type="date" aria-label="Date" required>
+          <button id="saveBtn">Add</button>
+          <button type="button" id="cancel" class="ghost" hidden>Cancel</button>
+        </form>
+        <p class="error" id="formError" role="alert"></p>
+      </div>
+      <div class="card">
+        <h2>Expenses by Category</h2>
+        <div class="chart"><canvas id="chart"></canvas></div>
+        <p class="muted" id="chartEmpty"></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Recent Transactions</h2>
+      <div class="filters">
+        <input id="search" type="search" placeholder="Search description or category" aria-label="Search">
+        <select id="filter" aria-label="Filter by type">
+          <option value="all">All</option>
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+      </div>
+      <ul id="list"></ul>
+    </div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
